@@ -14,31 +14,28 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
 
-      {/* Short1 — The Deflection (audio is in short3.m4a — files were recorded in wrong order) */}
-      {/* Whisper timestamps: 0-124 party question, 142-235 wheelhouse, 239-269 stick to construction, 292-374 stays in lane, 425-574 URL */}
+      {/* Short1 — The Pitch (short1.m4a, ~12s = 390 frames) */}
       <Composition
         id="Short1"
         component={Short}
-        durationInFrames={600}
+        durationInFrames={390}
         fps={30}
         width={1080}
         height={1920}
         defaultProps={{
-          audioFile: "audio/short3.m4a",
+          audioFile: "audio/short1.m4a",
           images: ["images/img1.png", "images/img2.png"],
-          durationInFrames: 600,
+          durationInFrames: 390,
           captions: [
-            [0,   122, "We asked our AI construction assistant where the party was..."],
-            [143, 233, '"That\'s outside my wheelhouse."'],
-            [240, 292, "I stick to construction."],
-            [293, 373, "He stays in his lane. Unlike most employees."],
-            [426, 573, "albatrossai.online — free to try."],
+            [0,   70,  "Running a crew. Bidding jobs."],
+            [70,  150, "Collecting prices. Answering phones."],
+            [150, 215, "What if one of those was handled for you?"],
+            [215, 330, "albatrossai.online — meet Builder Buddy."],
           ] as [number, number, string][],
         }}
       />
 
-      {/* Short2 — The Estimate (audio is correct in short2.m4a, but duration was 690 — audio is actually 814 frames) */}
-      {/* Whisper timestamps: 0-52 real question, 65-151 20x20, 170-274 two rooms, 299-491 in seconds, 507-603 $500, 616-664 for free, 716-814 URL */}
+      {/* Short2 — The Estimate */}
       <Composition
         id="Short2"
         component={Short}
@@ -62,24 +59,25 @@ export const RemotionRoot: React.FC = () => {
         }}
       />
 
-      {/* Short3 — The Pitch (audio is in short1.m4a — files were recorded in wrong order) */}
-      {/* Whisper: one long segment 0-370, broken into natural phrases */}
+      {/* Short3 — The Deflection (short3.m4a, ~20s = 630 frames) */}
       <Composition
         id="Short3"
         component={Short}
-        durationInFrames={390}
+        durationInFrames={630}
         fps={30}
         width={1080}
         height={1920}
         defaultProps={{
-          audioFile: "audio/short1.m4a",
+          audioFile: "audio/short3.m4a",
           images: ["images/img6.png", "images/img7.png", "images/img8.png"],
-          durationInFrames: 390,
+          durationInFrames: 630,
           captions: [
-            [0,   75,  "Running a crew. Bidding jobs."],
-            [78,  160, "Collecting prices. Answering phones."],
-            [163, 305, "What if one of those was handled for you?"],
-            [308, 370, "albatrossai.online — meet Builder Buddy."],
+            [0,   133, "We asked our AI construction assistant where the party was?"],
+            [133, 237, "Builder Buddy replied — that's outside my wheelhouse."],
+            [237, 284, "I stick to construction."],
+            [284, 332, "He stays in his lane."],
+            [332, 480, "Unlike most employees."],
+            [480, 565, "albatrossai.online — free to try."],
           ] as [number, number, string][],
         }}
       />

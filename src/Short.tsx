@@ -24,7 +24,15 @@ export const Short: React.FC<ShortProps> = ({ audioFile, images, durationInFrame
 
   const activeCaption = captions.find(([s, e]) => frame >= s && frame < e);
   const captionOpacity = activeCaption
-    ? interpolate(frame, [activeCaption[0], activeCaption[0] + FADE, activeCaption[1] - FADE, activeCaption[1]], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    ? (() => {
+        const dur = activeCaption[1] - activeCaption[0];
+        const fade = Math.min(FADE, Math.floor(dur / 2) - 1);
+        return interpolate(frame,
+          [activeCaption[0], activeCaption[0] + fade, activeCaption[1] - fade, activeCaption[1]],
+          [0, 1, 1, 0],
+          { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+        );
+      })()
     : 0;
 
   const urlOpacity = interpolate(frame, [endStart, endStart + 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });

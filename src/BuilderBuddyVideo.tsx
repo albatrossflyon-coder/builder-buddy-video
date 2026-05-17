@@ -17,25 +17,30 @@ const kenBurns = [
   { startScale: 1.1, endScale: 1.0,  startX: '-3%',  endX: '0%'   },
 ];
 
-// Captions: [startFrame, endFrame, text] — frame-accurate from Whisper transcription
+// Captions: [startFrame, endFrame, text] — re-transcribed from audio 2026-05-14
 const CAPTIONS: [number, number, string][] = [
-  [0,   90,  "You're on the job site."],
-  [90,  175,  "Crew's asking questions. Phone's ringing."],
-  [175, 215,  "Bid that job by 5."],
-  [232, 287,  "Every contractor knows the feeling."],
-  [305, 375,  "You can't be everywhere at once."],
-  [375, 444,  "Hiring help costs more than the job pays."],
-  [472, 581,  "Meet Builder Buddy. Your AI construction assistant."],
-  [596, 748,  "Available 24/7. No salary. No sick days."],
-  [769, 830,  "We asked him where the party was."],
-  [830, 920,  '"That\'s outside my wheelhouse."'],
-  [920, 1003, "He stays in his lane."],
-  [1033,1189, "20×20 addition. Two rooms. Full electrical."],
-  [1204,1388, "Foundation specs. Stud counts. Material takeoff."],
-  [1403,1475, "A $500 estimator charges for this."],
-  [1475,1541, "Builder Buddy did it for free."],
-  [1580,1720, "Works on your phone. Right on the job site."],
-  [1730,1790, "First 5 questions are on us."],
+  [0,   100,  "You're on the job site."],
+  [100, 177,  "Crew's asking questions. Phone's ringing."],
+  [177, 241,  "Bid that job by five."],
+  [241, 320,  "Every contractor knows the feeling."],
+  [320, 403,  "You can't be everywhere at once."],
+  [403, 476,  "Hiring help costs more than the job pays."],
+  [476, 580,  "Meet Builder Buddy. Your AI construction assistant."],
+  [580, 740,  "Available 24/7. No salary. No sick days."],
+  [740, 780,  "No attitude."],
+  [780, 843,  "We asked him where the party was."],
+  [843, 920,  '"That\'s outside my wheelhouse."'],
+  [920, 970,  "I stick to construction."],
+  [970, 1036, "He stays in his lane."],
+  [1036,1123, "Then we asked about a 20×20 addition."],
+  [1123,1209, "Two rooms. Two ceiling fans. Full electrical."],
+  [1209,1340, "In seconds — foundation specs, stud counts, electrical code."],
+  [1340,1402, "Full material takeoff with cost."],
+  [1402,1500, "A $500 estimator charges for that."],
+  [1500,1592, "Builder Buddy did it for free."],
+  [1592,1660, "No install."],
+  [1660,1736, "Works on your phone, tablet, laptop — right on the job site."],
+  [1736,1801, "Your first five questions are on us."],
 ];
 
 const FADE = 20;
@@ -45,7 +50,15 @@ export const BuilderBuddyVideo: React.FC = () => {
 
   const activeCaption = CAPTIONS.find(([s, e]) => frame >= s && frame < e);
   const captionOpacity = activeCaption
-    ? interpolate(frame, [activeCaption[0], activeCaption[0] + FADE, activeCaption[1] - FADE, activeCaption[1]], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    ? (() => {
+        const dur = activeCaption[1] - activeCaption[0];
+        const fade = Math.min(FADE, Math.floor(dur / 2) - 1);
+        return interpolate(frame,
+          [activeCaption[0], activeCaption[0] + fade, activeCaption[1] - fade, activeCaption[1]],
+          [0, 1, 1, 0],
+          { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+        );
+      })()
     : 0;
 
   // URL & like/subscribe appear in last 5 seconds
