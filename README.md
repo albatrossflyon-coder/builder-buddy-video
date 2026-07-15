@@ -1,54 +1,30 @@
-# Remotion video
-
 <p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
+  <img src="docs/banner.png" alt="Builder Buddy AI" width="100%"/>
 </p>
 
-Welcome to your Remotion project!
+# Builder Buddy Video
+
+An AI video production pipeline for Builder Buddy content — renders main videos and short-form clips from code, with captions baked in via Whisper transcription, then posts across 8 social platforms automatically.
+
+## What This Is
+
+Built on [Remotion](https://www.remotion.dev) (React-based video framework), rendering MP4s programmatically rather than by hand in a video editor. Compositions live in `src/`.
+
+## Pipeline
+
+- **Video compositions** (`src/`) — `BuilderBuddyVideo.tsx` for the main video, `Thumbnail.tsx` for YouTube thumbnails (16:9 landscape + 9:16 vertical for Shorts)
+- **`generate_clips.py`** — clip generation
+- **`run_lipsync.py`** / **`run_svd.py`** — lipsync and video synthesis steps
+- **Zernio + Upload-Post** — auto-posts finished videos across YouTube, LinkedIn, Facebook, X, and Threads
 
 ## Commands
 
-**Install Dependencies**
-
-```console
-npm i
+```bash
+npm i                  # install dependencies
+npm run dev             # live preview
+npx remotion render     # render a composition to MP4
 ```
 
-**Start Preview**
+## Status
 
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Main video and 2 shorts rendered and posted (YouTube: [@albatrossagent](https://youtube.com/@albatrossagent)). See `BUILDLOG.md` for the full session-by-session history.
