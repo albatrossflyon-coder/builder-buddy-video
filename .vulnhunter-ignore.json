@@ -1,0 +1,7 @@
+{
+  "412213b84b500fff": {
+    "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+    "path": "generate_clips.py",
+    "reason": "video_url comes from fal.ai own trusted API response (Seedance video generation), not attacker/user input - verified 2026-07-06"
+  }
+}

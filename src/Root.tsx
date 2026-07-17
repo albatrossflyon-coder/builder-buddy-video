@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { BuilderBuddyVideo } from "./BuilderBuddyVideo";
 import { Short } from "./Short";
+import { Thumbnail, ThumbnailShort1, ThumbnailShort3 } from "./Thumbnail";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -13,6 +14,18 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+
+      <Composition
+        id="Thumbnail"
+        component={Thumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      <Composition id="ThumbnailShort1" component={ThumbnailShort1} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="ThumbnailShort3" component={ThumbnailShort3} durationInFrames={1} fps={30} width={1080} height={1920} />
 
       {/* Short1 — The Pitch (short1.m4a, ~12s = 390 frames) */}
       <Composition
